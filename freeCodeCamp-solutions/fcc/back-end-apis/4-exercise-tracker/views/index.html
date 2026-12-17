@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Exercise Tracker</title>
+<style>body{font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6}code{background:#eee;padding:2px 6px;border-radius:4px}input,button{padding:6px;margin:4px 0}</style>
+</head>
+<body>
+<h1>Exercise Tracker</h1>
+<h3>Create a user</h3><form action="/api/users" method="post"><input name="username" placeholder="username"> <button>Submit</button></form>
+<h3>Add exercise</h3><form id="ex" method="post"><input id="uid" name=":_id" placeholder=":_id"><br><input name="description" placeholder="description*"><br><input name="duration" placeholder="duration* (mins.)"><br><input name="date" placeholder="date (yyyy-mm-dd)"><br><button>Submit</button></form>
+<p>Logs: <code>GET /api/users/:_id/logs?[from][&amp;to][&amp;limit]</code></p>
+<script>document.getElementById("ex").addEventListener("submit",function(){this.action="/api/users/"+document.getElementById("uid").value+"/exercises"});</script>
+</body>
+</html>
